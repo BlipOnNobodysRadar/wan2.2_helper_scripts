@@ -102,7 +102,10 @@ if [[ "$RECURSE" == "1" ]]; then
     ((processed++)) || true
     if out="$(move_file "$f" 2>&1)"; then
       echo "$out"
-      [[ "$out" == MOVE* ]] && ((moved++)) || [[ "$out" == KEEP* ]] && ((kept++)) || true
+      case "$out" in
+        MOVE*) ((++moved)) ;;
+        KEEP*) ((++kept)) ;;
+      esac
     else
       echo "$out"
       ((warned++)) || true
@@ -113,7 +116,10 @@ else
     ((processed++)) || true
     if out="$(move_file "$f" 2>&1)"; then
       echo "$out"
-      [[ "$out" == MOVE* ]] && ((moved++)) || [[ "$out" == KEEP* ]] && ((kept++)) || true
+      case "$out" in
+        MOVE*) ((++moved)) ;;
+        KEEP*) ((++kept)) ;;
+      esac
     else
       echo "$out"
       ((warned++)) || true
